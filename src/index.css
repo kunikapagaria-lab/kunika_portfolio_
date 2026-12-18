@@ -10,6 +10,7 @@
   --stroke: 0 0% 8%;
   --accent: 217 80% 52%;
   --ink: 0 0% 8%;
+  --on-accent: 0 0% 100%;
 }
 
 [data-theme="dark"] {
@@ -20,6 +21,7 @@
   --stroke: 35 20% 72%;
   --accent: 20 70% 60%;
   --ink: 20 55% 32%;
+  --on-accent: 20 8% 8%;
 }
 
 * {
@@ -103,6 +105,10 @@ a {
   letter-spacing: 0.05em;
   padding: 3px 10px;
   color: #fff;
+}
+
+.tag-bar.bg-accent {
+  color: hsl(var(--on-accent));
 }
 
 .tag-bar-outline {

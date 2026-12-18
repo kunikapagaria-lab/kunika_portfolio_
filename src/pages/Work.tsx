@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { usePortfolioData } from "../context/PortfolioDataContext";
 import type { Project } from "../siteData";
 
-const TAG_COLORS = ["bg-emerald-600", "bg-blue-600", "bg-violet-600", "bg-amber-600"];
+const TAG_COLORS = ["bg-emerald-700", "bg-blue-600", "bg-violet-600", "bg-amber-700"];
 
 function ProjectCard({ project, shot }: { project: Project; shot: number }) {
   const hasSite = project.siteUrl && project.siteUrl !== "#";
