@@ -2,11 +2,12 @@ import { useNavigate, useParams } from "react-router-dom";
 import { usePortfolioData } from "../context/PortfolioDataContext";
 import ImageCarousel from "../components/ImageCarousel";
 import Nav from "../components/Nav";
+import LoadingScreen from "../components/LoadingScreen";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { projects } = usePortfolioData();
+  const { projects, loading } = usePortfolioData();
   const project = projects.find((p) => p.slug === slug);
 
   const goBack = () => {
@@ -16,6 +17,8 @@ export default function ProjectDetail() {
       navigate("/#work");
     }
   };
+
+  if (loading) return <LoadingScreen />;
 
   if (!project) {
     return (

@@ -28,7 +28,7 @@ export default function SceneSlate() {
   }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 border-2 border-stroke bg-bg shadow-[4px_4px_0_hsl(var(--ink))]">
+    <div className="hidden lg:block fixed bottom-6 right-6 z-40 border-2 border-stroke bg-bg shadow-[4px_4px_0_hsl(var(--ink))]">
       <div
         className="h-2"
         style={{

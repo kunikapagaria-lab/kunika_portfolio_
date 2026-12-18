@@ -46,6 +46,12 @@ a {
   color: inherit;
 }
 
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 3px solid hsl(var(--accent));
+  outline-offset: 3px;
+}
+
 /* ---------- Page transition ---------- */
 
 @keyframes page-fade-in {
@@ -67,10 +73,6 @@ a {
   .page-fade-in {
     animation: none;
   }
-}
-
-img {
-  image-rendering: pixelated;
 }
 
 /* ---------- Storyboard panel ---------- */

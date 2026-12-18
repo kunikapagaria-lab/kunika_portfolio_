@@ -3,6 +3,7 @@ import { useLenis } from "lenis/react";
 
 export default function BackToTop() {
   const [show, setShow] = useState(false);
+  const [nearFooter, setNearFooter] = useState(false);
   const lenis = useLenis();
 
   useEffect(() => {
@@ -12,7 +13,15 @@ export default function BackToTop() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (!show) return null;
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setNearFooter(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!show || nearFooter) return null;
 
   const handleClick = () => {
     if (lenis) lenis.scrollTo(0);
@@ -23,7 +32,7 @@ export default function BackToTop() {
     <button
       onClick={handleClick}
       aria-label="Back to top"
-      className="fixed bottom-6 left-6 z-40 w-11 h-11 flex items-center justify-center border-2 border-stroke bg-bg font-display text-2xl hover:bg-text-primary hover:text-bg transition-colors"
+      className="fixed bottom-4 right-4 lg:bottom-6 lg:left-6 lg:right-auto z-40 w-10 h-10 lg:w-11 lg:h-11 flex items-center justify-center border-2 border-stroke bg-bg font-display text-2xl hover:bg-text-primary hover:text-bg transition-colors"
     >
       ↑
     </button>
