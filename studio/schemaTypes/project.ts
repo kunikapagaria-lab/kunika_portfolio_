@@ -26,6 +26,14 @@ export default defineType({
       description: "Used as the thumbnail on the Work page card.",
       type: "image",
       options: { hotspot: true },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alt text",
+          type: "string",
+          description: "Describe what the screenshot shows, for screen readers.",
+        }),
+      ],
     }),
     defineField({
       name: "gallery",

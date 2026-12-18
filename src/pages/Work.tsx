@@ -19,9 +19,9 @@ function ProjectCard({ project, shot }: { project: Project; shot: number }) {
         <div className="aspect-[16/10] overflow-hidden border-b-2 border-stroke">
           <img
             src={project.imageUrl}
-            alt={project.title}
+            alt={project.imageAlt || `Screenshot of the ${project.title} project`}
             loading="lazy"
-            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-500"
+            className="w-full h-full object-cover"
           />
         </div>
       </Link>

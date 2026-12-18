@@ -8,6 +8,7 @@ interface PortfolioData {
   skills: typeof fallbackSkills;
   journey: typeof fallbackJourney;
   projects: Project[];
+  testimonials: NonNullable<SanityPortfolioData["testimonials"]>;
   loading: boolean;
 }
 
@@ -38,6 +39,7 @@ export function PortfolioDataProvider({ children }: { children: ReactNode }) {
   const site = {
     ...fallbackSite,
     name: remote?.settings?.name || fallbackSite.name,
+    roles: remote?.settings?.role ? [remote.settings.role] : fallbackSite.roles,
     tagline: remote?.settings?.tagline || fallbackSite.tagline,
     email: remote?.settings?.email || fallbackSite.email,
     shortBio: remote?.about?.shortBio || fallbackSite.shortBio,
@@ -57,6 +59,7 @@ export function PortfolioDataProvider({ children }: { children: ReactNode }) {
         category: p.category,
         year: p.year || "",
         description: p.description || "",
+        imageAlt: p.coverAlt,
         imageUrl: p.coverImageUrl || "https://picsum.photos/seed/placeholder/700/525",
         images: p.galleryUrls?.length ? p.galleryUrls : [p.coverImageUrl || "https://picsum.photos/seed/placeholder/900/600"],
         techStack: p.techStack || [],
@@ -69,7 +72,7 @@ export function PortfolioDataProvider({ children }: { children: ReactNode }) {
     : fallbackProjects;
 
   return (
-    <PortfolioDataContext.Provider value={{ site, skills, journey, projects, loading }}>
+    <PortfolioDataContext.Provider value={{ site, skills, journey, projects, testimonials: remote?.testimonials ?? [], loading }}>
       {children}
     </PortfolioDataContext.Provider>
   );
